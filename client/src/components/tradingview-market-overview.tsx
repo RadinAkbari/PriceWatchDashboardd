@@ -32,11 +32,11 @@ function TradingViewMarketOverview() {
             "title": "Assets",
             "symbols": [
               {
-                "s": "OANDA:NAS100_USD",
+                "s": "PEPPERSTONE:NAS100",
                 "d": "US 100 Cash CFD"
               },
               {
-                "s": "OANDA:US30_USD",
+                "s": "PEPPERSTONE:US30",
                 "d": "Dow Jones Industrial"
               },
               {
