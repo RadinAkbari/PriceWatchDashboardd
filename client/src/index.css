@@ -120,3 +120,13 @@ a[href*="tradingview.com"] {
 .tradingview-widget-container > div:last-child {
   display: none !important;
 }
+
+/* Hide TradingView widget titles and headers */
+.tradingview-widget-container iframe[src*="mini-symbol-overview"] + div,
+.tradingview-widget-container div[class*="title"],
+.tradingview-widget-container div[class*="header"],
+.tradingview-widget-container span[class*="symbol"],
+.tv-widget-fundamentals .tv-widget-fundamentals__header,
+.tv-widget-fundamentals .tv-widget-fundamentals__title {
+  display: none !important;
+}

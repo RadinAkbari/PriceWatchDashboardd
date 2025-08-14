@@ -40,6 +40,18 @@ export function TradingViewChart({ symbol, height = 192 }: TradingViewChartProps
       isTransparent: true,
       autosize: true,
       largeChartUrl: "",
+      chartOnly: false,
+      hideDateRanges: true,
+      hideMarketStatus: true,
+      hideSymbolLogo: true,
+      scalePosition: "right",
+      scaleMode: "Normal",
+      fontFamily: "-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
+      fontSize: "10",
+      noTimeScale: false,
+      valuesTracking: "1",
+      changeMode: "price-and-percent",
+      chartType: "area",
       container_id: containerId
     };
 
