@@ -106,3 +106,17 @@
     transform: translateX(-50%);
   }
 }
+
+/* Hide TradingView copyright/attribution divs */
+.tradingview-widget-copyright,
+.tradingview-widget-container__widget > div:last-child,
+div[class*="copyright"],
+div[class*="attribution"],
+a[href*="tradingview.com"] {
+  display: none !important;
+}
+
+/* Hide any footer-like divs in TradingView widgets */
+.tradingview-widget-container > div:last-child {
+  display: none !important;
+}
