@@ -32,11 +32,11 @@ function TradingViewMarketOverview() {
             "title": "Assets",
             "symbols": [
               {
-                "s": "NASDAQ:QQQ",
+                "s": "OANDA:NAS100_USD",
                 "d": "US 100 Cash CFD"
               },
               {
-                "s": "AMEX:DIA",
+                "s": "OANDA:US30_USD",
                 "d": "Dow Jones Industrial"
               },
               {
