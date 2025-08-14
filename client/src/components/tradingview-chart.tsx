@@ -13,60 +13,42 @@ declare global {
 
 export function TradingViewChart({ symbol, height = 192 }: TradingViewChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const widgetRef = useRef<any>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Clean up previous widget
-    if (widgetRef.current) {
-      widgetRef.current.remove();
-    }
+    // Create unique container ID
+    const containerId = `tradingview_${symbol.toLowerCase()}_${Date.now()}`;
+    
+    // Clear previous content
+    containerRef.current.innerHTML = `<div id="${containerId}" style="height: ${height}px;"></div>`;
 
     const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
     script.async = true;
 
     const config = {
-      autosize: true,
       symbol: getTradingViewSymbol(symbol),
-      interval: "5",
-      timezone: "Etc/UTC",
-      theme: "dark",
-      style: "2",
+      width: "100%",
+      height: height,
       locale: "en",
-      toolbar_bg: "#1e293b",
-      enable_publishing: false,
-      hide_top_toolbar: true,
-      hide_legend: true,
-      hide_side_toolbar: true,
-      details: false,
-      hotlist: false,
-      calendar: false,
-      studies: [],
-      backgroundColor: "#1e293b",
-      gridColor: "#334155",
-      container_id: `tradingview_${symbol.toLowerCase()}_${Date.now()}`,
+      dateRange: "12M",
+      colorTheme: "dark",
+      trendLineColor: "rgba(41, 98, 255, 1)",
+      underLineColor: "rgba(41, 98, 255, 0.3)",
+      underLineBottomColor: "rgba(41, 98, 255, 0)",
+      isTransparent: true,
+      autosize: true,
+      largeChartUrl: "",
+      container_id: containerId
     };
 
     script.innerHTML = JSON.stringify(config);
-    
-    // Create container div for the widget
-    const widgetContainer = document.createElement('div');
-    widgetContainer.className = 'tradingview-widget-container__widget';
-    widgetContainer.style.height = `${height}px`;
-    widgetContainer.style.width = '100%';
-    
-    if (containerRef.current) {
-      containerRef.current.innerHTML = '';
-      containerRef.current.appendChild(widgetContainer);
-      containerRef.current.appendChild(script);
-      widgetRef.current = widgetContainer;
-    }
+    containerRef.current.appendChild(script);
 
     return () => {
-      if (widgetRef.current && widgetRef.current.parentNode) {
-        widgetRef.current.parentNode.removeChild(widgetRef.current);
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
       }
     };
   }, [symbol, height]);
@@ -74,13 +56,9 @@ export function TradingViewChart({ symbol, height = 192 }: TradingViewChartProps
   return (
     <div 
       ref={containerRef}
-      className="tradingview-widget-container"
+      className="tradingview-widget-container w-full"
       style={{ height: `${height}px` }}
-    >
-      <div className="bg-gray-800 h-full rounded flex items-center justify-center text-gray-500">
-        <span>Loading {symbol} Chart...</span>
-      </div>
-    </div>
+    />
   );
 }
 

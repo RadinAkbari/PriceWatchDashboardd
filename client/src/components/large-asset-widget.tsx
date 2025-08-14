@@ -1,5 +1,5 @@
 import { Asset } from '../types/financial';
-import { SimpleLineChart } from './simple-line-chart';
+import { TradingViewChart } from './tradingview-chart';
 
 interface LargeAssetWidgetProps {
   asset: Asset;
@@ -47,7 +47,7 @@ export function LargeAssetWidget({ asset }: LargeAssetWidgetProps) {
         </div>
       </div>
       <div className="flex-1 min-h-0">
-        <SimpleLineChart symbol={asset.symbol} isNegative={!isPositive} height={120} />
+        <TradingViewChart symbol={asset.symbol} height={160} />
       </div>
     </div>
   );
