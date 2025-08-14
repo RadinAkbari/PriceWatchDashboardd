@@ -1,6 +1,6 @@
 import { TradingViewChart } from '../components/tradingview-chart';
 import { TradingViewTicker } from '../components/tradingview-ticker';
-import { TradingViewSymbolOverview } from '../components/tradingview-symbol-overview';
+import TradingViewMarketOverview from '../components/tradingview-market-overview';
 
 const MAIN_ASSETS = [
   { symbol: 'EURUSD', name: 'Euro / U.S. Dollar' },
@@ -37,29 +37,18 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <div className="flex-1 min-h-0">
-                  <TradingViewSymbolOverview symbol={asset.symbol} name={asset.name} height={180} />
+                  <TradingViewChart symbol={asset.symbol} />
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Sidebar Asset List - Right Side */}
+        {/* Market Overview Widget - Right Side */}
         <div className="w-80 lg:w-96 xl:w-80 bg-sidebar-bg flex flex-col min-h-0">
-          <div className="flex-1 p-3 overflow-y-auto">
-            <div className="space-y-2">
-              {SIDEBAR_ASSETS.map((asset) => (
-                <div 
-                  key={asset.symbol}
-                  className="h-16 bg-widget-bg rounded-md overflow-hidden"
-                >
-                  <TradingViewSymbolOverview 
-                    symbol={asset.symbol}
-                    name={asset.name}
-                    height={64}
-                  />
-                </div>
-              ))}
+          <div className="flex-1 p-3">
+            <div className="h-full bg-widget-bg rounded-lg overflow-hidden">
+              <TradingViewMarketOverview />
             </div>
           </div>
           
