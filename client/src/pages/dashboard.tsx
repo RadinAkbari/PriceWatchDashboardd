@@ -1,5 +1,6 @@
 import { LargeAssetWidget } from '../components/large-asset-widget';
 import { SmallAssetWidget } from '../components/small-asset-widget';
+import { PriceTicker } from '../components/price-ticker';
 import { useWebSocket } from '../hooks/use-websocket';
 
 const MAIN_ASSETS = ['EURUSD', 'XAUUSD', 'BTCUSD', 'WTI'];
@@ -16,8 +17,8 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-dashboard-bg">
-      <div className="flex h-screen">
+    <div className="min-h-screen bg-dashboard-bg flex flex-col">
+      <div className="flex flex-1">
         {/* Main Charts Section - Left Side */}
         <div className="flex-1 p-4">
           <div className="grid grid-cols-2 gap-4 h-full">
@@ -50,6 +51,9 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+      
+      {/* Footer Price Ticker */}
+      <PriceTicker assets={assets} />
     </div>
   );
 }

@@ -50,7 +50,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Simulate real-time price updates
   const simulatePriceUpdates = () => {
-    const symbols = ['EURUSD', 'XAUUSD', 'BTCUSD', 'WTI', 'NSXUSD', 'DJI', 'USDJPY', 'TSLA', 'AAPL'];
+    const symbols = ['EURUSD', 'XAUUSD', 'BTCUSD', 'WTI', 'NSXUSD', 'DJI', 'USDJPY', 'TSLA', 'AAPL', 
+                     'ETHUSD', 'ADAUSD', 'SOLUSD', 'DOTUSD', 'LINKUSD', 'MATICUSD', 'AVAXUSD', 'ATOMUSD', 'NEARUSD', 'APTUSD',
+                     'XAGUSD', 'SPX', 'FTSE', 'DAX', 'NIKKEI', 'GBPUSD', 'USDCHF', 'AUDUSD', 'NZDUSD', 'USDCAD'];
     
     setInterval(async () => {
       const symbol = symbols[Math.floor(Math.random() * symbols.length)];
