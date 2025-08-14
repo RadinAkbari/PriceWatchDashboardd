@@ -29,116 +29,46 @@ function TradingViewMarketOverview() {
         "symbolActiveColor": "rgba(41, 98, 255, 0.12)",
         "tabs": [
           {
-            "title": "Indices",
+            "title": "Assets",
             "symbols": [
-              {
-                "s": "FOREXCOM:SPXUSD",
-                "d": "S&P 500 Index"
-              },
               {
                 "s": "FOREXCOM:NSXUSD",
                 "d": "US 100 Cash CFD"
               },
               {
                 "s": "FOREXCOM:DJI",
-                "d": "Dow Jones Industrial Average Index"
-              },
-              {
-                "s": "INDEX:NKY",
-                "d": "Japan 225"
-              },
-              {
-                "s": "INDEX:DEU40",
-                "d": "DAX Index"
-              },
-              {
-                "s": "FOREXCOM:UKXGBP",
-                "d": "FTSE 100 Index"
-              }
-            ],
-            "originalTitle": "Indices"
-          },
-          {
-            "title": "Crypto",
-            "symbols": [
-              {
-                "s": "BITSTAMP:BTCUSD",
-                "d": "Bitcoin"
-              },
-              {
-                "s": "BITSTAMP:ETHUSD",
-                "d": "Ethereum"
-              },
-              {
-                "s": "BINANCE:ADAUSDT",
-                "d": "Cardano"
-              },
-              {
-                "s": "BINANCE:SOLUSDT",
-                "d": "Solana"
-              },
-              {
-                "s": "BINANCE:DOTUSDT",
-                "d": "Polkadot"
-              }
-            ],
-            "originalTitle": "Crypto"
-          },
-          {
-            "title": "Commodities",
-            "symbols": [
-              {
-                "s": "COMEX:GC1!",
-                "d": "Gold"
-              },
-              {
-                "s": "COMEX:SI1!",
-                "d": "Silver"
+                "d": "Dow Jones Industrial"
               },
               {
                 "s": "NYMEX:CL1!",
-                "d": "WTI Crude Oil"
+                "d": "Crude Oil"
               },
               {
-                "s": "NYMEX:NG1!",
-                "d": "Natural Gas"
+                "s": "COMEX:GC1!",
+                "d": "Gold Spot"
               },
-              {
-                "s": "CBOT:ZC1!",
-                "d": "Corn"
-              }
-            ],
-            "originalTitle": "Commodities"
-          },
-          {
-            "title": "Forex",
-            "symbols": [
               {
                 "s": "FX:EURUSD",
-                "d": "EUR to USD"
-              },
-              {
-                "s": "FX:GBPUSD",
-                "d": "GBP to USD"
+                "d": "Euro/USD"
               },
               {
                 "s": "FX:USDJPY",
-                "d": "USD to JPY"
+                "d": "USD/Japanese Yen"
               },
               {
-                "s": "FX:USDCHF",
-                "d": "USD to CHF"
+                "s": "NASDAQ:TSLA",
+                "d": "Tesla Inc."
               },
               {
-                "s": "FX:AUDUSD",
-                "d": "AUD to USD"
+                "s": "BITSTAMP:BTCUSD",
+                "d": "Bitcoin/USD"
               },
               {
-                "s": "FX:USDCAD",
-                "d": "USD to CAD"
+                "s": "NASDAQ:AAPL",
+                "d": "Apple Inc."
               }
             ],
-            "originalTitle": "Forex"
+            "originalTitle": "Assets"
           }
         ],
         "support_host": "https://www.tradingview.com",
@@ -146,7 +76,7 @@ function TradingViewMarketOverview() {
         "width": "100%",
         "height": "100%",
         "showSymbolLogo": true,
-        "showChart": true
+        "showChart": false
       }`;
     
     container.current.appendChild(script);
