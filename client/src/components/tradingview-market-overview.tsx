@@ -32,11 +32,11 @@ function TradingViewMarketOverview() {
             "title": "Assets",
             "symbols": [
               {
-                "s": "CURRENCYCOM:US100",
+                "s": "NASDAQ:QQQ",
                 "d": "US 100 Cash CFD"
               },
               {
-                "s": "CURRENCYCOM:US30",
+                "s": "AMEX:DIA",
                 "d": "Dow Jones Industrial"
               },
               {
