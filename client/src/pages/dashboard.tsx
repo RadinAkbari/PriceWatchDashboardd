@@ -17,10 +17,10 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-dashboard-bg flex flex-col">
-      <div className="flex flex-1">
+    <div className="h-screen bg-dashboard-bg flex flex-col">
+      <div className="flex flex-1 min-h-0">
         {/* Main Charts Section - Left Side */}
-        <div className="flex-1 p-4">
+        <div className="flex-1 p-4 min-h-0">
           <div className="grid grid-cols-2 gap-4 h-full">
             {mainAssets.map((asset) => (
               <LargeAssetWidget 
@@ -32,18 +32,20 @@ export default function Dashboard() {
         </div>
 
         {/* Sidebar Asset List - Right Side */}
-        <div className="w-80 bg-sidebar-bg p-4">
-          <div className="space-y-2">
-            {sidebarAssets.map((asset) => (
-              <SmallAssetWidget 
-                key={asset!.symbol} 
-                asset={asset!} 
-              />
-            ))}
+        <div className="w-80 lg:w-96 xl:w-80 bg-sidebar-bg flex flex-col min-h-0">
+          <div className="flex-1 p-3 overflow-y-auto">
+            <div className="space-y-1">
+              {sidebarAssets.map((asset) => (
+                <SmallAssetWidget 
+                  key={asset!.symbol} 
+                  asset={asset!} 
+                />
+              ))}
+            </div>
           </div>
           
           {/* Connection Status */}
-          <div className="mt-4 pt-4 border-t border-gray-600 text-center">
+          <div className="p-4 border-t border-gray-600 text-center bg-sidebar-bg">
             <div className={`w-2 h-2 rounded-full mx-auto ${isConnected ? 'bg-positive animate-pulse' : 'bg-negative'}`}></div>
             <p className="text-xs text-gray-400 mt-1">
               {isConnected ? 'Live' : 'Disconnected'}
@@ -53,7 +55,9 @@ export default function Dashboard() {
       </div>
       
       {/* Footer Price Ticker */}
-      <PriceTicker assets={assets} />
+      <div className="flex-shrink-0">
+        <PriceTicker assets={assets} />
+      </div>
     </div>
   );
 }

@@ -69,24 +69,24 @@ export function SmallAssetWidget({ asset, onClick }: SmallAssetWidgetProps) {
 
   return (
     <div 
-      className="flex items-center justify-between p-3 bg-widget-bg rounded-md hover:bg-opacity-80 transition-colors cursor-pointer"
+      className="flex items-center justify-between p-2 bg-widget-bg rounded-md hover:bg-opacity-80 transition-colors cursor-pointer min-h-[60px]"
       onClick={onClick}
     >
-      <div className="flex items-center space-x-3">
-        <div className={`w-7 h-7 ${iconColor} rounded-full flex items-center justify-center text-xs font-bold text-white`}>
+      <div className="flex items-center space-x-2 flex-1 min-w-0">
+        <div className={`w-6 h-6 ${iconColor} rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0`}>
           {icon}
         </div>
-        <div>
-          <div className="text-sm font-medium text-white">{asset.symbol}</div>
-          <div className="text-xs text-gray-400">{getShortName(asset.name, asset.symbol)}</div>
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-medium text-white truncate">{asset.symbol}</div>
+          <div className="text-xs text-gray-400 truncate">{getShortName(asset.name, asset.symbol)}</div>
         </div>
       </div>
-      <div className="text-right">
+      <div className="text-right flex-shrink-0 ml-2">
         <div className="text-sm font-medium text-white">
           {formatPrice(asset.price, asset.symbol)}
         </div>
         <div className={`text-xs font-medium ${changeColor}`}>
-          {changePrefix}{formatChange(asset.change, asset.symbol)} {changePrefix}{asset.changePercent.toFixed(2)}%
+          {changePrefix}{asset.changePercent.toFixed(2)}%
         </div>
       </div>
     </div>
