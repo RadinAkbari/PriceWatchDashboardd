@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetrade TV - Financial Dashboard</title>
+    <meta name="description" content="Real-time financial dashboard with live asset prices and interactive TradingView charts for currencies, commodities, cryptocurrencies, and stocks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            font-size: clamp(4rem, 8vw, 8rem);
+            font-weight: 700;
+            color: rgba(148, 163, 184, 0.1);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-charts {
+            flex: 1;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .chart-widget {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-widget iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-left: 1px solid rgba(51, 65, 85, 0.5);
+            padding: 16px;
+        }
+
+        .market-overview {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .market-overview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ticker {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(75, 85, 99, 0.5);
+            z-index: 20;
+        }
+
+        .ticker iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .main-charts {
+                grid-template-columns: 1fr;
+                padding-bottom: 64px;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 200px;
+                border-left: none;
+                border-top: 1px solid rgba(51, 65, 85, 0.5);
+            }
+            
+            .watermark {
+                font-size: clamp(2rem, 6vw, 4rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">Cafetrade TV</div>
+    
+    <div class="dashboard">
+        <!-- Main Charts Section -->
+        <div class="main-charts">
+            <!-- EUR/USD Chart -->
+            <div class="chart-widget" id="eurusd-chart">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                </div>
+            </div>
+
+            <!-- Gold Chart -->
+            <div class="chart-widget" id="gold-chart">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                </div>
+            </div>
+
+            <!-- Bitcoin Chart -->
+            <div class="chart-widget" id="bitcoin-chart">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                </div>
+            </div>
+
+            <!-- Oil Chart -->
+            <div class="chart-widget" id="oil-chart">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Overview Sidebar -->
+        <div class="sidebar">
+            <div class="market-overview" id="market-overview">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Ticker -->
+    <div class="ticker" id="ticker">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+            <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+        </div>
+    </div>
+
+    <script>
+        // TradingView Chart Configuration
+        function createChart(containerId, symbol, title) {
+            const container = document.querySelector(`#${containerId} .tradingview-widget-container__widget`);
+            if (!container) return;
+
+            const script = document.createElement('script');
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+            script.async = true;
+
+            const config = {
+                autosize: true,
+                symbol: symbol,
+                timezone: "Etc/UTC",
+                theme: "dark",
+                style: "3",
+                locale: "en",
+                backgroundColor: "transparent",
+                gridColor: "rgba(42, 46, 57, 0)",
+                allow_symbol_change: false,
+                calendar: false,
+                support_host: "https://www.tradingview.com",
+                hideideas: true,
+                hidesidetoolbar: true,
+                hidevolume: true,
+                hidetoptoolbar: true,
+                hidelegend: true,
+                save_image: false,
+                hide_side_toolbar: true,
+                hide_top_toolbar: true,
+                toolbar_bg: "transparent",
+                withdateranges: false,
+                hide_legend: true,
+                allow_symbol_change: false,
+                show_popup_button: false,
+                popup_width: "1000",
+                popup_height: "650",
+                no_referral_id: true,
+                enable_publishing: false,
+                disabled_features: [
+                    "use_localstorage_for_settings",
+                    "header_widget",
+                    "header_widget_dom_node",
+                    "header_symbol_search",
+                    "header_screenshot",
+                    "header_chart_type",
+                    "header_settings",
+                    "header_indicators",
+                    "header_compare",
+                    "header_undo_redo",
+                    "header_screenshot",
+                    "header_fullscreen_button",
+                    "control_bar",
+                    "timeframes_toolbar",
+                    "edit_buttons_in_legend",
+                    "context_menus",
+                    "property_pages",
+                    "show_chart_property_page",
+                    "remove_library_container_border"
+                ],
+                enabled_features: [],
+                studies_overrides: {},
+                overrides: {
+                    "paneProperties.backgroundType": "solid",
+                    "paneProperties.background": "transparent",
+                    "paneProperties.vertGridProperties.color": "rgba(42, 46, 57, 0)",
+                    "paneProperties.horzGridProperties.color": "rgba(42, 46, 57, 0)",
+                    "symbolWatermarkProperties.transparency": 90,
+                    "scalesProperties.textColor": "#8892b0",
+                    "mainSeriesProperties.candleStyle.wickUpColor": "#26a69a",
+                    "mainSeriesProperties.candleStyle.wickDownColor": "#ef5350"
+                }
+            };
+
+            script.innerHTML = JSON.stringify(config);
+            container.appendChild(script);
+        }
+
+        // Market Overview Widget
+        function createMarketOverview() {
+            const container = document.querySelector('#market-overview .tradingview-widget-container__widget');
+            if (!container) return;
+
+            const script = document.createElement('script');
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';
+            script.async = true;
+
+            const config = {
+                colorTheme: "dark",
+                dateRange: "12M",
+                showChart: true,
+                locale: "en",
+                width: "100%",
+                height: "100%",
+                largeChartUrl: "",
+                isTransparent: true,
+                showSymbolLogo: true,
+                showFloatingTooltip: false,
+                plotLineColorGrowing: "rgba(41, 98, 255, 1)",
+                plotLineColorFalling: "rgba(41, 98, 255, 1)",
+                gridLineColor: "rgba(42, 46, 57, 0)",
+                scaleFontColor: "rgba(134, 137, 147, 1)",
+                belowLineFillColorGrowing: "rgba(41, 98, 255, 0.12)",
+                belowLineFillColorFalling: "rgba(41, 98, 255, 0.12)",
+                belowLineFillColorGrowingBottom: "rgba(41, 98, 255, 0)",
+                belowLineFillColorFallingBottom: "rgba(41, 98, 255, 0)",
+                symbolActiveColor: "rgba(41, 98, 255, 0.12)",
+                tabs: [
+                    {
+                        title: "Indices",
+                        symbols: [
+                            { s: "PEPPERSTONE:NAS100", d: "US 100 Cash CFD" },
+                            { s: "PEPPERSTONE:US30", d: "Dow Jones Industrial" }
+                        ],
+                        originalTitle: "Indices"
+                    },
+                    {
+                        title: "Commodities",
+                        symbols: [
+                            { s: "TVC:UKOIL", d: "Crude Oil" },
+                            { s: "TVC:GOLD", d: "Gold Spot" }
+                        ],
+                        originalTitle: "Commodities"
+                    },
+                    {
+                        title: "Forex",
+                        symbols: [
+                            { s: "FX:EURUSD", d: "Euro/USD" },
+                            { s: "FX:USDJPY", d: "USD/Japanese Yen" }
+                        ],
+                        originalTitle: "Forex"
+                    },
+                    {
+                        title: "Stocks",
+                        symbols: [
+                            { s: "NASDAQ:TSLA", d: "Tesla Inc." },
+                            { s: "NASDAQ:AAPL", d: "Apple Inc." }
+                        ],
+                        originalTitle: "Stocks"
+                    },
+                    {
+                        title: "Crypto",
+                        symbols: [
+                            { s: "BITSTAMP:BTCUSD", d: "Bitcoin/USD" }
+                        ],
+                        originalTitle: "Crypto"
+                    }
+                ]
+            };
+
+            script.innerHTML = JSON.stringify(config);
+            container.appendChild(script);
+        }
+
+        // Ticker Widget
+        function createTicker() {
+            const container = document.querySelector('#ticker .tradingview-widget-container__widget');
+            if (!container) return;
+
+            const script = document.createElement('script');
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+            script.async = true;
+
+            const config = {
+                symbols: [
+                    { proName: "BITSTAMP:BTCUSD", title: "Bitcoin" },
+                    { proName: "BITSTAMP:ETHUSD", title: "Ethereum" },
+                    { proName: "BINANCE:ADAUSDT", title: "Cardano" },
+                    { proName: "BINANCE:SOLUSDT", title: "Solana" },
+                    { proName: "BINANCE:DOTUSDT", title: "Polkadot" },
+                    { proName: "BINANCE:LINKUSDT", title: "Chainlink" },
+                    { proName: "BINANCE:AVAXUSDT", title: "Avalanche" },
+                    { proName: "BINANCE:ATOMUSDT", title: "Cosmos" },
+                    { proName: "BINANCE:ARBUSDT", title: "Arbitrum" },
+                    { proName: "BINANCE:OPUSDT", title: "Optimism" },
+                    { proName: "TVC:GOLD", title: "Gold" },
+                    { proName: "TVC:SILVER", title: "Silver" },
+                    { proName: "TVC:UKOIL", title: "Oil" },
+                    { proName: "PEPPERSTONE:US30", title: "Dow Jones" },
+                    { proName: "PEPPERSTONE:NAS100", title: "NASDAQ" },
+                    { proName: "FX:EURUSD", title: "EUR/USD" },
+                    { proName: "FX:GBPUSD", title: "GBP/USD" },
+                    { proName: "FX:USDJPY", title: "USD/JPY" },
+                    { proName: "FX:USDCHF", title: "USD/CHF" },
+                    { proName: "FX:AUDUSD", title: "AUD/USD" },
+                    { proName: "FX:NZDUSD", title: "NZD/USD" },
+                    { proName: "FX:USDCAD", title: "USD/CAD" }
+                ],
+                showSymbolLogo: true,
+                colorTheme: "dark",
+                isTransparent: true,
+                displayMode: "adaptive",
+                locale: "en"
+            };
+
+            script.innerHTML = JSON.stringify(config);
+            container.appendChild(script);
+        }
+
+        // Initialize all widgets when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create main charts
+            createChart('eurusd-chart', 'FX:EURUSD', 'EUR/USD');
+            createChart('gold-chart', 'TVC:GOLD', 'Gold');
+            createChart('bitcoin-chart', 'BITSTAMP:BTCUSD', 'Bitcoin');
+            createChart('oil-chart', 'TVC:UKOIL', 'Oil');
+
+            // Create market overview
+            createMarketOverview();
+
+            // Create ticker
+            createTicker();
+        });
+    </script>
+</body>
+</html>
