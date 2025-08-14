@@ -29,16 +29,8 @@ export default function Dashboard() {
         <div className="flex-1 p-4 min-h-0">
           <div className="grid grid-cols-2 gap-4 h-full">
             {MAIN_ASSETS.map((asset) => (
-              <div key={asset.symbol} className="bg-widget-bg rounded-lg p-4 h-full flex flex-col">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h3 className="text-white font-medium text-base">{asset.symbol}</h3>
-                    <p className="text-gray-400 text-xs">{asset.name}</p>
-                  </div>
-                </div>
-                <div className="flex-1 min-h-0">
-                  <TradingViewChart symbol={asset.symbol} />
-                </div>
+              <div key={asset.symbol} className="bg-widget-bg rounded-lg overflow-hidden h-full">
+                <TradingViewChart symbol={asset.symbol} />
               </div>
             ))}
           </div>
