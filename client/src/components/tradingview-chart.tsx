@@ -33,7 +33,7 @@ export const TradingViewChart = memo(function TradingViewChart({ symbol }: Tradi
         "symbol": "${tradingViewSymbol}",
         "theme": "dark",
         "timezone": "Etc/UTC",
-        "backgroundColor": "#1e293b",
+        "backgroundColor": "transparent",
         "gridColor": "rgba(242, 242, 242, 0)",
         "watchlist": [],
         "withdateranges": false,

@@ -23,13 +23,19 @@ const SIDEBAR_ASSETS = [
 
 export default function Dashboard() {
   return (
-    <div className="h-screen bg-dashboard-bg flex flex-col">
-      <div className="flex flex-1 min-h-0">
+    <div className="h-screen bg-dashboard-bg flex flex-col relative">
+      {/* Background Watermark */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <div className="text-6xl md:text-8xl lg:text-9xl font-bold text-gray-800/10 select-none transform -rotate-12">
+          Cafetrade TV
+        </div>
+      </div>
+      <div className="flex flex-1 min-h-0 relative z-10">
         {/* Main Charts Section - Left Side */}
         <div className="flex-1 p-4 min-h-0">
           <div className="grid grid-cols-2 gap-4 h-full">
             {MAIN_ASSETS.map((asset) => (
-              <div key={asset.symbol} className="bg-widget-bg rounded-lg overflow-hidden h-full">
+              <div key={asset.symbol} className="bg-widget-bg/95 backdrop-blur-sm rounded-lg overflow-hidden h-full">
                 <TradingViewChart symbol={asset.symbol} />
               </div>
             ))}
@@ -37,9 +43,9 @@ export default function Dashboard() {
         </div>
 
         {/* Market Overview Widget - Right Side */}
-        <div className="w-80 lg:w-96 xl:w-80 bg-sidebar-bg flex flex-col min-h-0">
+        <div className="w-80 lg:w-96 xl:w-80 bg-sidebar-bg/95 backdrop-blur-sm flex flex-col min-h-0">
           <div className="flex-1 p-3">
-            <div className="h-full bg-widget-bg rounded-lg overflow-hidden">
+            <div className="h-full bg-widget-bg/95 backdrop-blur-sm rounded-lg overflow-hidden">
               <TradingViewMarketOverview />
             </div>
           </div>
@@ -49,7 +55,7 @@ export default function Dashboard() {
       </div>
       
       {/* Footer Price Ticker */}
-      <div className="flex-shrink-0">
+      <div className="flex-shrink-0 relative z-10">
         <TradingViewTicker />
       </div>
     </div>
