@@ -30,12 +30,12 @@ export function TradingViewChart({ symbol, height = 192 }: TradingViewChartProps
     const config = {
       autosize: true,
       symbol: getTradingViewSymbol(symbol),
-      interval: "1",
+      interval: "5",
       timezone: "Etc/UTC",
       theme: "dark",
-      style: "1",
+      style: "2",
       locale: "en",
-      toolbar_bg: "#1A2332",
+      toolbar_bg: "#1e293b",
       enable_publishing: false,
       hide_top_toolbar: true,
       hide_legend: true,
@@ -44,6 +44,8 @@ export function TradingViewChart({ symbol, height = 192 }: TradingViewChartProps
       hotlist: false,
       calendar: false,
       studies: [],
+      backgroundColor: "#1e293b",
+      gridColor: "#334155",
       container_id: `tradingview_${symbol.toLowerCase()}_${Date.now()}`,
     };
 

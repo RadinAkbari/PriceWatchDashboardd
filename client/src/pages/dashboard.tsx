@@ -16,54 +16,37 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen p-4 bg-gradient-to-br from-dark-blue to-medium-blue">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold text-white mb-2">Live Asset Price Dashboard</h1>
-          <div className="text-sm text-gray-400 flex items-center gap-2">
-            Real-time market data powered by TradingView
-            <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`}></div>
-            <span className="text-xs">
-              {isConnected ? 'Connected' : 'Disconnected'}
-            </span>
+    <div className="min-h-screen bg-dashboard-bg">
+      <div className="flex h-screen">
+        {/* Main Charts Section - Left Side */}
+        <div className="flex-1 p-4">
+          <div className="grid grid-cols-2 gap-4 h-full">
+            {mainAssets.map((asset) => (
+              <LargeAssetWidget 
+                key={asset!.symbol} 
+                asset={asset!} 
+              />
+            ))}
           </div>
-        </header>
+        </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
-          {/* Main Charts Section */}
-          <div className="xl:col-span-3">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {mainAssets.map((asset) => (
-                <LargeAssetWidget 
-                  key={asset!.symbol} 
-                  asset={asset!} 
-                />
-              ))}
-            </div>
+        {/* Sidebar Asset List - Right Side */}
+        <div className="w-80 bg-sidebar-bg p-4">
+          <div className="space-y-2">
+            {sidebarAssets.map((asset) => (
+              <SmallAssetWidget 
+                key={asset!.symbol} 
+                asset={asset!} 
+              />
+            ))}
           </div>
-
-          {/* Sidebar Asset List */}
-          <div className="xl:col-span-1">
-            <div className="bg-medium-blue rounded-xl p-4 border border-gray-700">
-              <h2 className="text-lg font-semibold text-white mb-4">Market Overview</h2>
-              <div className="space-y-3">
-                {sidebarAssets.map((asset) => (
-                  <SmallAssetWidget 
-                    key={asset!.symbol} 
-                    asset={asset!} 
-                  />
-                ))}
-              </div>
-              
-              {/* Last Updated Indicator */}
-              <div className="mt-4 pt-4 border-t border-gray-600 text-center">
-                <p className="text-xs text-gray-500">
-                  Last updated: <span>{formatLastUpdated(lastUpdated)}</span>
-                </p>
-                <div className={`w-2 h-2 rounded-full mx-auto mt-2 ${isConnected ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`}></div>
-              </div>
-            </div>
+          
+          {/* Connection Status */}
+          <div className="mt-4 pt-4 border-t border-gray-600 text-center">
+            <div className={`w-2 h-2 rounded-full mx-auto ${isConnected ? 'bg-positive animate-pulse' : 'bg-negative'}`}></div>
+            <p className="text-xs text-gray-400 mt-1">
+              {isConnected ? 'Live' : 'Disconnected'}
+            </p>
           </div>
         </div>
       </div>

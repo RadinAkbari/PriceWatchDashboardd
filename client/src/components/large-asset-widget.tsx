@@ -1,5 +1,5 @@
 import { Asset } from '../types/financial';
-import { TradingViewChart } from './tradingview-chart';
+import { SimpleLineChart } from './simple-line-chart';
 
 interface LargeAssetWidgetProps {
   asset: Asset;
@@ -31,23 +31,23 @@ export function LargeAssetWidget({ asset }: LargeAssetWidgetProps) {
   };
 
   return (
-    <div className="bg-medium-blue rounded-xl p-4 border border-gray-700 hover:border-gray-600 transition-colors">
-      <div className="flex items-center justify-between mb-3">
+    <div className="bg-widget-bg rounded-lg p-4 h-full flex flex-col">
+      <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="text-lg font-semibold text-white">{asset.symbol}</h3>
-          <p className="text-sm text-gray-400">{asset.name}</p>
+          <h3 className="text-white font-medium text-base">{asset.symbol}</h3>
+          <p className="text-gray-400 text-xs">{asset.name}</p>
         </div>
         <div className="text-right">
-          <div className="text-2xl font-bold text-white">
+          <div className="text-white text-lg font-semibold">
             {formatPrice(asset.price, asset.symbol)}
           </div>
-          <div className={`text-sm ${changeColor}`}>
-            {changePrefix}{formatChange(asset.change, asset.symbol)} ({changePrefix}{asset.changePercent.toFixed(2)}%)
+          <div className={`text-sm font-medium ${changeColor}`}>
+            {changePrefix}{asset.changePercent.toFixed(2)}% ({changePrefix}{formatChange(asset.change, asset.symbol)})
           </div>
         </div>
       </div>
-      <div className="h-48">
-        <TradingViewChart symbol={asset.symbol} height={192} />
+      <div className="flex-1 min-h-0">
+        <SimpleLineChart symbol={asset.symbol} isNegative={!isPositive} height={120} />
       </div>
     </div>
   );
