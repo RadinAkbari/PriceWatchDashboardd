@@ -32,19 +32,19 @@ function TradingViewMarketOverview() {
             "title": "Assets",
             "symbols": [
               {
-                "s": "FOREXCOM:NSXUSD",
+                "s": "TVC:NDX",
                 "d": "US 100 Cash CFD"
               },
               {
-                "s": "FOREXCOM:DJI",
+                "s": "TVC:DJI",
                 "d": "Dow Jones Industrial"
               },
               {
-                "s": "NYMEX:CL1!",
+                "s": "TVC:UKOIL",
                 "d": "Crude Oil"
               },
               {
-                "s": "COMEX:GC1!",
+                "s": "TVC:GOLD",
                 "d": "Gold Spot"
               },
               {
