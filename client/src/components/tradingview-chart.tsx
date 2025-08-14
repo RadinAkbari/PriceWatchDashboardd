@@ -5,17 +5,16 @@ interface TradingViewChartProps {
 export function TradingViewChart({ symbol }: TradingViewChartProps) {
   const tradingViewSymbol = getTradingViewSymbol(symbol);
   
-  const iframeSrc = `https://s.tradingview.com/widgetembed/?frameElementId=tradingview_${symbol.toLowerCase()}&symbol=${encodeURIComponent(tradingViewSymbol)}&interval=D&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&hideideas=1&theme=dark&style=1&timezone=Etc%2FUTC&studies_overrides=%7B%7D&overrides=%7B%7D&enabled_features=%5B%5D&disabled_features=%5B%5D&locale=en&utm_source=&utm_medium=widget&utm_campaign=chart&utm_term=${encodeURIComponent(tradingViewSymbol)}`;
+  const iframeSrc = `https://s.tradingview.com/widgetembed/?frameElementId=tradingview_${symbol.toLowerCase()}&symbol=${encodeURIComponent(tradingViewSymbol)}&interval=D&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&hideideas=1&theme=dark&style=3&timezone=Etc%2FUTC&studies_overrides=%7B%7D&overrides=%7B"volumePaneSize"%3A"hide"%7D&enabled_features=%5B%5D&disabled_features=%5B"volume_force_overlay"%2C"create_volume_indicator_by_default"%2C"header_widget"%2C"header_symbol_search"%2C"symbol_search_hot_key"%2C"header_resolutions"%2C"header_chart_type"%2C"header_settings"%2C"header_indicators"%2C"header_compare"%2C"header_undo_redo"%2C"header_screenshot"%2C"header_fullscreen_button"%5D&locale=en&utm_source=&utm_medium=widget&utm_campaign=chart&utm_term=${encodeURIComponent(tradingViewSymbol)}`;
 
   return (
     <iframe
       src={iframeSrc}
       className="w-full h-full border-0"
       style={{ minHeight: '100%' }}
-      frameBorder="0"
-      allowTransparency={true}
+      frameBorder={0}
+      allow="fullscreen"
       scrolling="no"
-      allowFullScreen={true}
     />
   );
 }
