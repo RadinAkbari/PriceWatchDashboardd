@@ -44,11 +44,7 @@ export default function Dashboard() {
             </div>
           </div>
           
-          {/* Live Status */}
-          <div className="p-4 border-t border-gray-600 text-center bg-sidebar-bg">
-            <div className="w-2 h-2 rounded-full mx-auto bg-positive animate-pulse"></div>
-            <p className="text-xs text-gray-400 mt-1">Live Data</p>
-          </div>
+          
         </div>
       </div>
       
