@@ -32,11 +32,11 @@ function TradingViewMarketOverview() {
             "title": "Assets",
             "symbols": [
               {
-                "s": "TVC:NDX",
+                "s": "CURRENCYCOM:US100",
                 "d": "US 100 Cash CFD"
               },
               {
-                "s": "TVC:DJI",
+                "s": "CURRENCYCOM:US30",
                 "d": "Dow Jones Industrial"
               },
               {
